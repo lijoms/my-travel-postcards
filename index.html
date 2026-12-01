@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f0e5">
+  <meta name="description" content="A personal travel scrapbook.">
+  <title>My Travel Postcards</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='7' width='36' height='26' fill='%23d54a32'/%3E%3Cpath d='M3 8L20 23 37 8' fill='none' stroke='%23fff5dc' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/world.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to postcards</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="My Travel Postcards home">my travel<br><span>postcards</span><i aria-hidden="true">®</i></a>
+    <nav aria-label="Main navigation"><button class="nav-link" data-view="scrapbook">scrapbook</button><button class="nav-link" id="gallery-nav">gallery <sup id="nav-count">09</sup></button><button class="nav-link" data-view="map">map</button><button class="nav-add" data-new aria-label="Add a postcard">＋</button></nav>
+  </header>
+
+  <main>
+    <div id="scrapbook-view">
+      <section class="scrapbook-stage" aria-label="Flipping travel scrapbook">
+        <h1 class="screen-reader">My travel postcards</h1>
+        <div class="desk-note" aria-hidden="true">a few things<br>i brought back.</div>
+        <div class="book-frame">
+          <div class="book-underlay" aria-hidden="true"></div>
+          <div class="scrapbook-book" id="scrapbook-book" aria-label="Travel scrapbook. Use the arrows to turn the pages.">
+            <div class="book-spread" id="book-spread"></div>
+            <div class="book-binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button class="page-corner" id="page-corner" aria-label="Turn to the next destination"></button>
+          </div>
+          <span class="book-tab" id="book-tab" aria-hidden="true">MNL</span>
+        </div>
+        <div class="book-toolbar"><div class="page-controls"><button id="previous-page" aria-label="Previous destination">←</button><span id="page-number" aria-live="polite">01 / 09</span><button id="next-page" aria-label="Next destination">→</button><button id="pause-motion" class="text-button" aria-label="Pause page turning" aria-pressed="false">pause</button></div><span class="current-place" id="hero-caption">Manila, Philippines</span><button class="log-label" data-new>let’s log! <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18 3l9 9-9 9"/></svg></button></div>
+        <button class="gallery-entrance" id="open-gallery">all postcards <span id="memory-count">9</span><span aria-hidden="true">↓</span></button>
+      </section>
+      <span id="country-count" hidden>6</span>
+      <section class="collection section-wrap" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading"><h2 id="collection-title">the postcard wall.</h2><button class="text-button" data-new>+ add one</button></div>
+        <div class="collection-tools"><div class="filter-tabs" aria-label="Filter postcards"><button class="filter active" data-filter="All" aria-pressed="true">All postcards <span id="all-count">9</span></button><button class="filter" data-filter="Europe" aria-pressed="false">Europe</button><button class="filter" data-filter="Asia" aria-pressed="false">Asia</button><button class="filter" data-filter="Africa" aria-pressed="false">Africa</button><select id="more-regions" aria-label="More continents"><option value="">More places ↓</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select></div><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Find a memory…" aria-label="Search postcards"></label></div>
+        <div id="postcard-wall" class="postcard-wall"></div>
+        <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">✉</span><h3>No postcards here. Yet.</h3><p>Try another search, or give a new memory a home.</p><button class="button" data-new>Make a postcard <svg class="inline-icon arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div>
+        <div class="collection-end"><span class="handwritten">to be continued.</span><button class="text-button" data-new>＋ Add a memory</button></div>
+      </section>
+    </div>
+
+    <section id="map-view" class="section-wrap map-view" hidden aria-labelledby="map-title">
+      <div class="section-heading"><h1 id="map-title">the places.</h1><button class="text-button" data-new>+ add a place</button></div>
+      <div class="map-panel"><div class="map-label">MY WORLD OF MEMORIES <span><svg class="star-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5v90M5 50h90M18 18l64 64M18 82l64-64"/></svg></span></div><div id="world-map"></div><div class="map-key"><span><i></i> A place you’ve been</span><span>Click a pin to open its postcards</span></div></div>
+      <p class="map-note">Country pins mark approximate country centers. Map outlines: Natural Earth.</p>
+      <div id="map-results" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">my travel postcards.</a><span>a personal travel archive.</span><button class="text-button" id="export-data">Back up my postcards <svg class="inline-icon arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><small>Your journal stays in this browser. Export a backup to keep it safe.</small></footer>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-top"><span class="eyebrow">NEW POSTCARD</span><button class="icon-button" data-close="editor" aria-label="Close postcard editor">×</button></div>
+    <div class="editor-layout"><div class="editor-form"><h2 id="editor-title">Where did life<br>take <em>you?</em></h2><p class="muted"></p>
+      <form id="postcard-form">
+        <input type="hidden" id="entry-id">
+        <label for="country">Country <span>*</span></label><select id="country" required><option value="">Pick a country…</option></select>
+        <label for="city">City or a favorite place <span>*</span></label><input id="city" placeholder="Manila, Boracay, Singapore…" maxlength="65" required>
+        <div class="form-row"><div><label for="trip-date">Date visited <span>*</span></label><input type="date" id="trip-date" required></div><div><label for="entry-title">Postcard title</label><input id="entry-title" placeholder="Wish you were here" maxlength="55"></div></div>
+        <label for="memory">Dear future me… <span>*</span></label><textarea id="memory" rows="4" placeholder="The food, the people, that feeling. What do you want to remember?" maxlength="2000" required></textarea>
+        <fieldset><legend>Choose your paper</legend><div class="paper-options"><label class="swatch terracotta"><input type="radio" name="theme" value="terracotta" checked><span>Terracotta</span></label><label class="swatch ocean"><input type="radio" name="theme" value="ocean"><span>Ocean</span></label><label class="swatch olive"><input type="radio" name="theme" value="olive"><span>Olive</span></label><label class="swatch rose"><input type="radio" name="theme" value="rose"><span>Rose</span></label><label class="swatch sun"><input type="radio" name="theme" value="sun"><span>Sun</span></label></div></fieldset>
+        <label class="upload-label" for="photo">↥ Add your own photo <small>Optional · JPG, PNG or WebP · up to 10 MB</small></label><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"><button type="button" id="remove-photo" class="text-button" hidden>Remove photo ×</button>
+        <p id="form-error" role="alert" class="error" hidden></p><button class="button save-button" type="submit">Save my postcard <span><svg class="inline-icon arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button>
+      </form></div><aside class="editor-preview"><span class="handwritten">front of postcard</span><div id="live-preview"></div><span class="preview-note"></span></aside></div>
+  </dialog>
+
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><span class="eyebrow">POSTCARD</span><button class="icon-button" data-close="detail" aria-label="Close postcard">×</button></div><div id="detail-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
