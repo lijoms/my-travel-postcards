@@ -116,6 +116,18 @@
     "art": "morocco",
     "photo": "assets/zermatt.jpg",
     "sample": true
+  },
+  {
+    "id": "sample-bucharest",
+    "city": "Bucharest",
+    "country": "Romania",
+    "date": "2026-07-14",
+    "title": "a romanian passed her driving exam",
+    "memory": "she had 4 panic attacks and threw up, but got a license second try. success!",
+    "theme": "rose",
+    "art": "portugal",
+    "photo": "assets/bucharest.jpg",
+    "sample": true
   }
 ];
   const extraCountries = [
