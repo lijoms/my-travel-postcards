@@ -66,7 +66,7 @@
     "memory": "on a drive around the city, we witnessed the other ways people find their way around it.",
     "theme": "sun",
     "art": "italy",
-    "photo": "assets/alicante.jpg",
+    "photo": "assets/alicante.JPG",
     "sample": true
   },
   {
